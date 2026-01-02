@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Titly 🌙💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1b2735, #090a0f);
+    font-family: 'Comic Sans MS', cursive;
+    color: white;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+/* Moon */
+.moon {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 4em;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 2.5em;
+    text-shadow: 0 0 20px pink;
+}
+
+#sub {
+    text-align: center;
+    font-size: 1.2em;
+}
+
+/* Controls */
+.controls {
+    text-align: center;
+    margin-top: 15px;
+}
+
+button {
+    background: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 1em;
+    margin: 5px;
+    cursor: pointer;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 5s linear forwards;
+}
+@keyframes float {
+    to { transform: translateY(-600px); opacity: 0; }
+}
+.explode {
+    animation: explode 0.6s forwards;
+}
+@keyframes explode {
+    to { transform: scale(2); opacity: 0; }
+}
+
+/* Blossoms */
+.blossom {
+    position: absolute;
+    font-size: 18px;
+    animation: fall 7s linear forwards;
+}
+@keyframes fall {
+    to { transform: translateY(800px) rotate(360deg); }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: boom 1s ease-out forwards;
+}
+@keyframes boom {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* Tree */
+.tree {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 5em;
+}
+
+/* Popup boxes (scroll enabled) */
+.popup {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.95);
+    color: black;
+    padding: 18px;
+    border-radius: 20px;
+    display: none;
+    box-shadow: 0 0 30px pink;
+}
+
+.popup::-webkit-scrollbar {
+    width: 6px;
+}
+.popup::-webkit-scrollbar-thumb {
+    background: pink;
+    border-radius: 10px;
+}
+
+/* Positions */
+#letterBox { bottom: 120px; }
+#secretBox, #complimentBox { top: 22%; text-align: center; }
+
+/* Close button */
+.closeBtn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+/* Teddy */
+.teddy {
+    font-size: 3em;
+    animation: bounce 1.5s infinite;
+    margin-top: 10px;
+}
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon">🌙</div>
+
+<h1>🎉 Happy Birthday Titly 🎉</h1>
+<div id="sub">My Sweet Potato 🥔💖 My Little Seal 🦭</div>
+
+<div class="controls">
+    <button onclick="startHearts()">💖 Hearts</button>
+    <button onclick="startBlossoms()">🌸 Blossoms</button>
+    <button onclick="typeLetter()">💌 Love Letter</button>
+    <button onclick="launchFireworks()">🎆 Fireworks</button>
+    <button onclick="showCompliment()">💬 Why I Love You</button>
+    <button onclick="openSecretLock()">🔒 Secret Message</button>
+</div>
+
+<div class="tree">🌳</div>
+
+<div id="letterBox" class="popup"></div>
+<div id="complimentBox" class="popup"></div>
+<div id="secretBox" class="popup"></div>
+
+<script>
+/* Stars */
+for (let i = 0; i < 120; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.width = s.style.height = Math.random()*3 + "px";
+    s.style.left = Math.random()*innerWidth + "px";
+    s.style.top = Math.random()*innerHeight + "px";
+    document.body.appendChild(s);
+}
+
+let heartInterval, blossomInterval;
+
+/* Hearts */
+function startHearts() {
+    if (heartInterval) return;
+    heartInterval = setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*innerWidth + "px";
+        h.style.bottom = "0";
+        h.onclick = () => h.classList.add("explode");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }, 250);
+}
+
+/* Blossoms */
+function startBlossoms() {
+    if (blossomInterval) return;
+    blossomInterval = setInterval(() => {
+        const b = document.createElement("div");
+        b.className = "blossom";
+        b.innerHTML = "🌸";
+        b.style.left = Math.random()*innerWidth + "px";
+        b.style.top = "-30px";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 7000);
+    }, 350);
+}
+
+/* Love Letter */
+const letterText = `
+Happy Birthday Titly 🎂💖
+
+Today is all about YOU —
+your smile, your kindness,
+your beautiful heart.
+I hope this day hugs you
+as warmly as you make my world feel.
+
+My Sweet Potato 🥔,
+you make life softer,
+brighter and happier.
+My little Seal 🦭,
+your laugh is my favorite sound
+and your presence is my peace.
+
+I hope you enjoy every moment today —
+the smiles, surprises,
+and all the love around you 🌸
+
+No matter what,
+no matter where,
+I am always here for you —
+to listen, to support,
+to love you endlessly 🤍
+
+I love you
+`;
+
+function typeLetter() {
+    const box = document.getElementById("letterBox");
+    box.style.display = "block";
+    box.innerHTML = `<button class="closeBtn" onclick="closeBox('letterBox')">❌</button>`;
+    let i = 0;
+    const t = setInterval(() => {
+        box.innerHTML += letterText[i] === "\n" ? "<br>" : letterText[i];
+        i++;
+        if (i >= letterText.length) {
+            clearInterval(t);
+            box.innerHTML += `<div class="teddy">🧸❤️</div>`;
+        }
+    }, 40);
+}
+
+/* Compliments */
+const compliments = [
+    "Your smile fixes my worst days 💖",
+    "You feel like home 🏡",
+    "Everything feels better with you 🌸",
+    "You are my favorite person 🦭",
+    "I choose you every single day ❤️"
+];
+
+function showCompliment() {
+    const box = document.getElementById("complimentBox");
+    box.style.display = "block";
+    box.innerHTML = `
+        <button class="closeBtn" onclick="closeBox('complimentBox')">❌</button>
+        ${compliments[Math.floor(Math.random()*compliments.length)]}
+    `;
+}
+
+/* Fireworks */
+function launchFireworks() {
+    for (let i = 0; i < 45; i++) {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = "50%";
+        f.style.top = "50%";
+        f.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        f.style.setProperty("--x", (Math.random()*400-200)+"px");
+        f.style.setProperty("--y", (Math.random()*400-200)+"px");
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+    }
+}
+
+/* Secret lock */
+function openSecretLock() {
+    const box = document.getElementById("secretBox");
+    box.style.display = "block";
+    box.innerHTML = `
+        <button class="closeBtn" onclick="closeBox('secretBox')">❌</button>
+        <h3>🔐 A Little Secret</h3>
+        <p><i>Hint:</i> The nickname that i gave you with Loveeeeee 🦭💖</p>
+        <input type="password" id="secretInput" placeholder="Enter password"
+               style="padding:8px;border-radius:10px;border:1px solid pink;">
+        <br><br>
+        <button onclick="checkPassword()">Unlock 💗</button>
+    `;
+}
+
+function checkPassword() {
+    const input = document.getElementById("secretInput").value;
+    if (input.toLowerCase() === "seal") {
+        launchFireworks();
+        document.getElementById("secretBox").innerHTML = `
+            <button class="closeBtn" onclick="closeBox('secretBox')">❌</button>
+            🌌 Secret Under The Stars 🌌<br><br>
+            Titly, you are always going to be <b>mine</b>,<br>
+            and I will always be <b>yours</b>.<br><br>
+            No distance, no time,<br>
+            nothing changes us ❤️<br><br>
+            Forever 💍
+            I love My Little SEAL on topppppp of everythingggg elseeeeeeeeeeee...... ❤️<br><br>
+            Love you titlyyyyyy / my sweet potato.... ❤️<br><br>
+            happy birthday 🎂💖<br><br>
+        `;
+    } else {
+        alert("Hmm… try again 🦭💭");
+    }
+}
+
+/* Close popup */
+function closeBox(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+/* Tap hearts */
+document.addEventListener("click", e => {
+    const h = document.createElement("div");
+    h.className = "heart explode";
+    h.innerHTML = "💖";
+    h.style.left = e.clientX + "px";
+    h.style.top = e.clientY + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 600);
+});
+</script>
+
+</body>
+</html>
